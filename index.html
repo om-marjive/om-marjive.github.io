@@ -258,15 +258,13 @@ nav:not([data-over]) .work[aria-current] .underline path{stroke-dashoffset:0;tra
 .ink .byline{transform:translateX(-50%) rotate(-4deg);transition-delay:.08s}
 .contact{position:relative}
 #connections{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);width:100%;display:flex;align-items:center;flex-direction:column;padding-bottom:10px;font-size:18px;line-height:1}
-#connections :is(a,button){display:grid;place-items:center;position:relative;height:34px;width:100%;--twist:7deg;--wait:.1s}
-#connections #copy{--twist:-9deg;--wait:.05s}
+#connections a{display:grid;place-items:center;position:relative;height:46px;width:100%;--twist:7deg;--wait:.1s}
+#connections #twitter-profile{--twist:-9deg;--wait:.05s}
 #connections #github-profile{--twist:4deg;--wait:0s}
 #connections svg{width:33px;fill:none;stroke:currentColor;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round;filter:url(#pen);animation:flyIn .32s var(--wait) var(--pop) backwards;transform:rotate(var(--twist));transition:transform .22s var(--pop)}
 #connections span{position:absolute;left:calc(50% + 25px);top:50%;white-space:nowrap;opacity:0;transform:translate(-10px,-30%) rotate(6deg) scale(.85);transition:.15s;pointer-events:none}
-#connections :is(a,button):is(:hover,:focus-visible) span{opacity:1;transform:translate(0,-50%) rotate(-3deg)}
-#connections :is(a,button):is(:hover,:focus-visible) svg{transform:rotate(calc(-1 * var(--twist))) scale(1.13)}
-#connections small{position:absolute;top:calc(100% + 38px);right:0;color:var(--red);font-size:17px;white-space:nowrap}
-#connections small:empty{display:none}
+#connections a:is(:hover,:focus-visible) span{opacity:1;transform:translate(0,-50%) rotate(-3deg)}
+#connections a:is(:hover,:focus-visible) svg{transform:rotate(calc(-1 * var(--twist))) scale(1.13)}
 #connections.leaving{opacity:0;transform:translate(-50%,13px);transition:opacity .12s,transform .15s;pointer-events:none}
 footer :is(a,button):hover{color:var(--red)}
 @keyframes flyIn{from{transform:translateY(25px) rotate(-28deg) scale(.35);opacity:0}to{transform:rotate(var(--twist));opacity:1}}
@@ -277,13 +275,11 @@ footer :is(a,button):hover{color:var(--red)}
   .scribble{width:calc(100% + 26px);left:-13px;height:39px;top:-7px}
   .byline{font-size:16px;top:34px}
   #connections{padding-bottom:7px}
-  #connections :is(a,button){height:29px}
   #connections svg{width:26px}
   #connections span{font-size:15px}
-  #connections :is(a,button){width:160px;align-self:flex-end;display:flex;flex-direction:row-reverse;gap:8px;justify-content:flex-start;padding-right:calc(50% - 13px)}
-  #connections :is(a,button) span,#connections :is(a,button):is(:hover,:focus-visible) span{display:block;position:static;opacity:1;transform:rotate(-3deg);animation:labelIn .24s var(--wait) backwards ease-out}
+  #connections a{height:38px;width:160px;align-self:flex-end;display:flex;flex-direction:row-reverse;gap:8px;justify-content:flex-start;padding-right:calc(50% - 13px)}
+  #connections a span,#connections a:is(:hover,:focus-visible) span{display:block;position:static;opacity:1;transform:rotate(-3deg);animation:labelIn .24s var(--wait) backwards ease-out}
   .contact.ink{z-index:2}
-  #connections small{right:0;font-size:14px}
 }
 @keyframes labelIn{from{opacity:0;transform:translateY(15px)}}
 @media(max-width:370px){.smile{width:31px;left:-34px}}
@@ -554,15 +550,14 @@ dialog:has(.study){width:min(880px,94vw);background:#f5e6d1;border-radius:9px}
       <svg viewBox="0 0 34 35" aria-hidden="true"><path d="M3 13h6v17H3zM3 6a3 3 0 1 1 6 0a3 3 0 1 1-6 0M14 13h5l.4 2.4C24 10 31 12 31 20v10h-6v-9q0-7-5-2v11h-6Z"/></svg>
       <span>LinkedIn</span>
     </a>
-    <button id="copy" aria-label="Copy GitHub link">
-      <svg viewBox="0 0 34 35" aria-hidden="true"><path d="M10 17L20 7Q26 1 31 7Q35 12 28 18L23 23M24 18L14 28Q8 34 3 28Q-1 22 6 17L11 12M12 22L22 13" stroke-width="2.4"/></svg>
-      <span>copy GitHub</span>
-    </button>
+    <a id="twitter-profile" href="https://x.com/ommarjive" target="_blank" rel="noopener">
+      <svg viewBox="0 0 34 35" aria-hidden="true"><path d="M4 4H11.5L30 31H22.5ZM29 4L19 15M15 20L5 31"/></svg>
+      <span>Twitter/X</span>
+    </a>
     <a id="github-profile" href="https://github.com/om-marjive" target="_blank" rel="noopener">
       <svg viewBox="0 0 34 35" aria-hidden="true"><path d="M12 31C-4 26-1 3 17 3C35 3 38 26 22 31L22 25L20 23Q30 22 26 13L26 9L21 11Q16 10 13 11L8 9L8 14Q5 22 14 23L13 26Q9 28 7 24M13 26L13 31L12 31Z"/></svg>
       <span>GitHub</span>
     </a>
-    <a id="twitter-profile" href="https://x.com/ommarjive" target="_blank" rel="noopener" aria-label="Twitter/X"><svg viewBox="0 0 34 35" aria-hidden="true"><path d="M7 5L27 30M27 5L7 30"/></svg><span>Twitter/X</span></a><small role="status"></small>
   </div>
 </div>
 </nav>
@@ -960,7 +955,6 @@ function contacts(open){
   if(open) menu.hidden=false;
   else {
     locked=false;
-    menu.querySelector('small').textContent='';
     if(reduce.matches)menu.hidden=true;
     else closeTimer=setTimeout(()=>menu.hidden=true,150);
   }
@@ -1080,21 +1074,6 @@ reduce.addEventListener('change',()=>{
 });
 switchPage();
 
-one('#copy').onclick = async () => {
-  const url=one('#github-profile').href;
-  try {
-    await navigator.clipboard.writeText(url);
-    menu.querySelector('small').textContent='Copied!';
-  } catch {
-    const range=document.createRange();
-    const text=menu.querySelector('small');
-    text.textContent=url;
-    range.selectNodeContents(text);
-    const selection=window.getSelection();
-    selection.removeAllRanges();
-    selection.addRange(range);
-  }
-};
 function present(label,media,kind) {
   one('.modal').className='modal'+(kind?' '+kind:'');
   title.textContent=label;
